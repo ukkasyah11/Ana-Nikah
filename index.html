@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Undangan Pernikahan</title>
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:ital,wght@0,500;0,700;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    :root {
+      --primary: #1d4237;
+      --accent: #e6c6a8;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      min-height: 100vh;
+      overflow: hidden;
+      background-color: var(--primary);
+    }
+    .cover-wrapper {
+      position: relative;
+      width: 100%;
+      height: 100vh;
+      background: linear-gradient(180deg, rgba(20, 46, 38, 0.55) 0%, rgba(16, 38, 31, 0.92) 100%),
+                  url('https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1200&q=80') center/cover no-repeat;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      color: #fff;
+      padding: 24px;
+      transition: background-image 0.5s ease;
+    }
+    .cover-content {
+      max-width: 420px;
+      width: 100%;
+      animation: fadeUp 0.9s ease forwards;
+    }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .cover-sub {
+      font-size: 0.82rem;
+      letter-spacing: 3.5px;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 14px;
+      font-weight: 500;
+    }
+    .cover-names {
+      font-family: 'Great Vibes', cursive;
+      font-size: 3.8rem;
+      color: #fff;
+      line-height: 1.15;
+      margin-bottom: 10px;
+      text-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+    }
+    .cover-date {
+      font-family: 'Playfair Display', serif;
+      font-size: 0.95rem;
+      letter-spacing: 1.5px;
+      color: rgba(255, 255, 255, 0.85);
+      margin-bottom: 32px;
+    }
+    .guest-box {
+      background: rgba(255, 255, 255, 0.12);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      padding: 18px 24px;
+      border-radius: 18px;
+      border: 1px solid rgba(230, 198, 168, 0.45);
+      margin: 0 auto 28px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+    }
+    .guest-box small {
+      font-size: 0.8rem;
+      color: #e6e6e6;
+      display: block;
+      margin-bottom: 6px;
+    }
+    .guest-box h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.4rem;
+      color: var(--accent);
+      font-weight: 700;
+      word-wrap: break-word;
+    }
+    .btn-open {
+      background: linear-gradient(135deg, #f0d3b6 0%, #cfa178 100%);
+      color: #2b1d14;
+      border: none;
+      padding: 14px 34px;
+      border-radius: 30px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.35);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .btn-open:hover {
+      transform: translateY(-2px) scale(1.03);
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
+    }
+    @media (max-width: 480px) {
+      .cover-names { font-size: 3.1rem; }
+      .guest-box h3 { font-size: 1.25rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="cover-wrapper" id="coverBg">
+    <div class="cover-content">
+      <div class="cover-sub">The Wedding Of</div>
+      <h1 class="cover-names" id="coverNames">Memuat...</h1>
+      <div class="cover-date" id="coverDate">...</div>
+
+      <div class="guest-box">
+        <small>Kepada Yth. Bapak/Ibu/Saudara/i:</small>
+        <h3 id="namaTamu">Tamu Undangan</h3>
+      </div>
+
+      <a href="#" id="btnBukaUndangan" class="btn-open">
+        <i class="fa-solid fa-envelope-open"></i> Buka Undangan
+      </a>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. MASUKKAN URL WEB APP GOOGLE APPS SCRIPT ANDA (Yang sudah ada getJson)
+    // =========================================================================
+    const GAS_WEBAPP_URL = "https://script.google.com/macros/s/AKfycbwKMY_F-FSZekGyBwXVdDN99z9oYdVIBcSXZgYburU2yaWAV4Nor1tmw9_R9a5j1wQ3Hw/exec";
+
+    // Menangkap nama tamu dari parameter URL ?to=Nama+Tamu
+    const urlParams = new URLSearchParams(window.location.search);
+    const toParam = urlParams.get('to') || urlParams.get('nama');
+    const namaTamu = toParam ? decodeURIComponent(toParam.replace(/\+/g, ' ')) : 'Tamu Undangan';
+    document.getElementById('namaTamu').textContent = namaTamu;
+
+    // Default link tujuan sementara sebelum data terambil
+    const btn = document.getElementById('btnBukaUndangan');
+    function updateButtonLink(baseUrl) {
+      if (toParam) {
+        const sep = baseUrl.includes('?') ? '&' : '?';
+        btn.href = `${baseUrl}${sep}to=${encodeURIComponent(namaTamu)}`;
+      } else {
+        btn.href = baseUrl;
+      }
+    }
+    updateButtonLink(GAS_WEBAPP_URL);
+
+    // 2. MENGAMBIL DATA DARI GOOGLE SHEETS SECARA OTOMATIS
+    fetch(`${GAS_WEBAPP_URL}?action=getJson`)
+      .then(response => response.json())
+      .then(data => {
+        // Sinkronisasi Nama Mempelai
+        const pria = data.pria_panggilan || 'Raka';
+        const wanita = data.wanita_panggilan || 'Nadia';
+        document.getElementById('coverNames').textContent = `${pria} & ${wanita}`;
+
+        // Sinkronisasi Tanggal Acara
+        if (data.tanggal_teks) {
+          document.getElementById('coverDate').textContent = data.tanggal_teks;
+        }
+
+        // Sinkronisasi Foto Cover Background
+        if (data.cover_foto) {
+          document.getElementById('coverBg').style.backgroundImage =
+            `linear-gradient(180deg, rgba(20, 46, 38, 0.55) 0%, rgba(16, 38, 31, 0.92) 100%), url('${data.cover_foto}')`;
+        }
+
+        // Sinkronisasi Link Tujuan Tombol "Buka Undangan" (jika diisi di admin)
+        if (data.invitation_url) {
+          updateButtonLink(data.invitation_url);
+        }
+      })
+      .catch(error => {
+        console.error('Gagal sinkronisasi data:', error);
+        document.getElementById('coverNames').textContent = 'Undangan Pernikahan';
+      });
+  </script>
+
+</body>
+</html>
